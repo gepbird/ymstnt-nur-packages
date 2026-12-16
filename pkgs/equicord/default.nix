@@ -3,13 +3,16 @@
   git,
   lib,
   nodejs,
-  pnpm_11,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   stdenv,
   nix-update-script,
   buildWebExtension ? false,
 }:
+let
+  pnpm = pnpm_12;
+in
 stdenv.mkDerivation (finalAttrs: {
   # Upstream switched from date tags (e.g. 2026-10-08) to semver tags (e.g. v1.15.13.0).
   # The old date tags still exist, so the update script only matches the semver ones.
@@ -25,16 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
+    inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-rFxPEG/BvWUnI+nu1IAZAJxye6MRkoOGS9Afj2ksRK0=";
+    hash = "sha256-VytjNGm2AUD2oIwXK0Clew3vynBOWseTS+uocYaAiVk=";
   };
 
   nativeBuildInputs = [
     git
     nodejs
     pnpmConfigHook
-    pnpm_11
+    pnpm
   ];
 
   env = {
