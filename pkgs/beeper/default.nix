@@ -38,10 +38,12 @@ let
       echo "export function registerLinuxConfig() {}" > $linuxConfigFilename
 
       # disable auto update
-      sed -i -E 's/c=([[:alnum:]_$]+)\?\?\{\},p=c\.hw_acceleration\?\?!0/c={...(\1??{}),auto_update_disabled:true},p=c.hw_acceleration??!0/g' $appRoot/build/main/index-*.mjs
-
+      # $1 = the variable holding user conf; rewrite `x.hw_acceleration??!0`
+      # into an object spread that also sets auto_update_disabled
+      sed -i -E 's/([[:alnum:]_$]+)\.hw_acceleration\?\?!0/{...(\1??{}),auto_update_disabled:true}/g' $appRoot/build/main/user-conf-*.mjs
+      
       # prevent updates
-      sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $appRoot/build/main/main-entry-*.mjs
+      sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $appRoot/build/main/AutoUpdater-*.mjs
 
       # hide version status element on about page otherwise an error message is shown
       sed -i '$ a\.subview-prefs-about > div:nth-child(2) {display: none;}' $appRoot/build/renderer/*.css
