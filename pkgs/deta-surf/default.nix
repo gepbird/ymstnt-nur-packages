@@ -20,13 +20,13 @@
 }:
 
 let
-  version = "1.4.7-beta.0";
+  version = "1.4.6-beta.0";
 
   src = fetchFromGitHub {
     owner = "deta";
     repo = "surf";
     tag = version;
-    hash = "sha256-UW85VCgjuPFajLPajJ0SgW3RJ57UrKQ/OuXHVCa3AbM=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   # Node addon (`@deta/backend`), loaded from the preload script as `index.node`
@@ -35,7 +35,7 @@ let
     inherit version src;
     sourceRoot = "${src.name}/packages/backend";
 
-    cargoHash = "sha256-Q350LqmHrZsFR8H/9qaCCb4LQouaIU1BlZ7TBhzazek=";
+    cargoHash = "sha256-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=";
 
     nativeBuildInputs = [ pkg-config ];
     # Newer nixpkgs links libsqlite3-sys against the system library
@@ -58,7 +58,7 @@ let
     inherit version src;
     sourceRoot = "${src.name}/packages/backend-server";
 
-    cargoHash = "sha256-TuM9mR85mUmGjCVpEPjpcWW9gcuHDAnPOWN6H6Fa1H0=";
+    cargoHash = "sha256-CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC=";
 
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   offlineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-RpNTVG9rBpVOrgFqEj9YbsRQMdVjWYQk7SiWIvwZQ0M=";
+    hash = "sha256-DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD=";
   };
 
   nativeBuildInputs = [
